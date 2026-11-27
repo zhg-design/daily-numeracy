@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Numeracy Challenge</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --card:#fff; --accent:#2457d6; --muted:#666; --line:#e2e2dc; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --fg:#f0f0ec; --card:#222; --accent:#8fb0ff; --muted:#a0a0a0; --line:#333; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.5 system-ui, sans-serif; display:flex; justify-content:center; padding:24px; }
+  main { max-width:560px; width:100%; }
+  .date { color:var(--muted); font-size:14px; text-transform:uppercase; letter-spacing:.08em; }
+  h1 { font-size:26px; margin:.2em 0 .8em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  button { margin-top:16px; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:16px; cursor:pointer; }
+  @media (prefers-color-scheme: dark) { button { color:#111; } }
+  #answer { display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <div class="date" id="date"></div>
+  <h1>Daily Numeracy Challenge</h1>
+  <div class="card">
+    <p id="q"></p>
+    <button id="btn">Show answer</button>
+    <div id="answer"></div>
+  </div>
+</main>
+<script>
+// To add questions, just append to this list. One is chosen per day, cycling through the list.
+const QUESTIONS = [
+  { q: "A shop raises a price by 20%, then discounts the new price by 20%. What is the overall change?",
+    a: "A 4% decrease: 1.2 × 0.8 = 0.96." },
+  { q: "Find 1/(1×2) + 1/(2×3) + … + 1/(99×100) without adding each term.",
+    a: "99/100. Each term is 1/n − 1/(n+1), so the sum telescopes to 1 − 1/100." },
+  { q: "You drive to a town at 60 km/h and return along the same road at 40 km/h. What is your average speed for the whole trip?",
+    a: "48 km/h (not 50). Average speed = total distance ÷ total time = 2d ÷ (d/60 + d/40)." },
+  { q: "An account earns 5% interest compounded annually. About how many years until it doubles? Estimate with the rule of 72, then find the exact value.",
+    a: "Rule of 72: about 14.4 years. Exact: ln 2 ÷ ln 1.05 ≈ 14.2 years." },
+  { q: "In a room of 23 people, what is the chance that at least two share a birthday? Guess first, then calculate.",
+    a: "About 50.7%. Compute the chance all birthdays differ, then subtract from 1." },
+  { q: "How many zeros are at the end of 100! (100 factorial)?",
+    a: "24. Count the factors of 5: 20 + 4 = 24; there are always enough factors of 2." }
+];
+const now = new Date();
+const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+const item = QUESTIONS[dayNumber % QUESTIONS.length];
+document.getElementById("date").textContent = now.toLocaleDateString(undefined, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+document.getElementById("q").textContent = item.q;
+document.getElementById("answer").textContent = item.a;
+document.getElementById("btn").onclick = () => {
+  const a = document.getElementById("answer");
+  const show = a.style.display !== "block";
+  a.style.display = show ? "block" : "none";
+  document.getElementById("btn").textContent = show ? "Hide answer" : "Show answer";
+};
+</script>
+</body>
+</html>
