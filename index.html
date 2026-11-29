@@ -1727,9 +1727,9 @@ const QUESTIONS = [
  }
 ];
 const now = new Date();
-const START = Date.UTC(2027, 1, 1) / 86400000; // 1 Feb 2027 = question 1 (before this date the page shows question 1)
+const START = Date.UTC(2027, 1, 1) / 86400000; // 1 Feb 2027 = question 1 (before this date the questions count down so you can preview them)
 const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-const idx = dayNumber < START ? 0 : (dayNumber - START) % QUESTIONS.length;
+const idx = (((dayNumber - START) % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length;
 const item = QUESTIONS[idx];
 document.getElementById("count").textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
 document.getElementById("date").textContent = now.toLocaleDateString(undefined, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
